@@ -1,0 +1,396 @@
+:root {
+  --bg: #f4efe6;
+  --panel: rgba(255, 250, 243, 0.82);
+  --panel-strong: #fffaf3;
+  --line: rgba(58, 43, 25, 0.12);
+  --ink: #22170b;
+  --muted: #6f624f;
+  --accent: #b85c38;
+  --accent-dark: #8f4020;
+  --secondary: #205b4d;
+  --shadow: 0 22px 60px rgba(57, 34, 8, 0.12);
+  --radius: 24px;
+  --radius-sm: 16px;
+  --font-sans: "Segoe UI Variable", "Aptos", "Trebuchet MS", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(184, 92, 56, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(32, 91, 77, 0.18), transparent 22%),
+    linear-gradient(180deg, #efe7da 0%, var(--bg) 100%);
+  min-height: 100vh;
+}
+
+.page-shell {
+  width: min(1400px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 32px 0 40px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.hero-copy,
+.hero-card,
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  padding: 32px;
+  border-radius: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2.2rem, 4vw, 4.4rem);
+  line-height: 0.98;
+}
+
+.hero-text {
+  margin: 0;
+  color: var(--muted);
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.hero-card {
+  border-radius: 28px;
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+  align-content: center;
+}
+
+.stat {
+  display: grid;
+  gap: 4px;
+}
+
+.stat-label,
+.mini-label,
+.summary-grid dt {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr) 360px;
+  gap: 24px;
+}
+
+.panel {
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(184, 92, 56, 0.12);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge.neutral {
+  background: rgba(32, 91, 77, 0.12);
+  color: var(--secondary);
+}
+
+.badge.dark {
+  background: #22170b;
+  color: #fffaf3;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.field span {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(34, 23, 11, 0.14);
+  background: var(--panel-strong);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fffaf3;
+}
+
+button.accent {
+  background: var(--secondary);
+  color: #f8f3eb;
+}
+
+button.secondary {
+  background: rgba(34, 23, 11, 0.08);
+  color: var(--ink);
+}
+
+.voice-box,
+.decision-box,
+.trace-box {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.voice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.voice-copy {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.status-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(34, 23, 11, 0.05);
+  border-radius: 18px;
+}
+
+.messages {
+  display: grid;
+  gap: 14px;
+  max-height: 70vh;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.message {
+  display: grid;
+  gap: 6px;
+  max-width: 88%;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+
+.message.user {
+  justify-self: end;
+  background: rgba(184, 92, 56, 0.12);
+}
+
+.message.assistant {
+  justify-self: start;
+  background: rgba(32, 91, 77, 0.12);
+}
+
+.message.system {
+  justify-self: center;
+  background: rgba(34, 23, 11, 0.06);
+  max-width: 100%;
+}
+
+.message-meta {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 0 0 18px;
+}
+
+.summary-grid dd {
+  margin: 6px 0 0;
+  font-weight: 700;
+}
+
+pre {
+  margin: 0;
+  padding: 14px;
+  background: #1f1b17;
+  color: #f6eee4;
+  border-radius: 16px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.event-log {
+  display: grid;
+  gap: 10px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.event-item {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.46);
+}
+
+.event-item strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.empty-state {
+  color: var(--muted);
+  padding: 16px;
+  border: 1px dashed rgba(34, 23, 11, 0.18);
+  border-radius: 18px;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .grid,
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .messages {
+    max-height: 50vh;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    width: min(100vw - 20px, 100%);
+    padding-top: 20px;
+  }
+
+  .hero-copy,
+  .hero-card,
+  .panel {
+    padding: 18px;
+  }
+
+  .summary-grid,
+  .status-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .message {
+    max-width: 100%;
+  }
+}

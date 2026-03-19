@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Origina Lead Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Conversational AI Demo</p>
+          <h1>Origina Lead Agent</h1>
+          <p class="hero-text">
+            Lead qualification y seguimiento financiero por chat estilo WhatsApp, con memoria, tools,
+            CRM mock, handoff y una capa usable de voz desde el navegador.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="stat">
+            <span class="stat-label">Canal</span>
+            <span class="stat-value">WhatsApp Mock + Voice</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">LLM</span>
+            <span class="stat-value" id="model-pill">Ollama</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Modo voz</span>
+            <span class="stat-value" id="speech-support">Comprobando...</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel controls-panel">
+          <div class="panel-title-row">
+            <h2>Demo Console</h2>
+            <span class="badge">Local MVP</span>
+          </div>
+
+          <label class="field">
+            <span>Contacto</span>
+            <input id="contact-id" type="text" value="5215512345678" />
+          </label>
+
+          <label class="field">
+            <span>Canal de chat</span>
+            <select id="chat-channel">
+              <option value="webhook">WhatsApp Mock Webhook</option>
+              <option value="api">API genérica</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Mensaje</span>
+            <textarea
+              id="message-input"
+              rows="4"
+              placeholder="Ejemplo: Hola, quiero cotizar un préstamo personal de 80 mil pesos"
+            ></textarea>
+          </label>
+
+          <div class="button-row">
+            <button id="send-message" class="primary">Enviar chat</button>
+            <button id="load-trace" class="secondary">Recargar trace</button>
+          </div>
+
+          <div class="voice-box">
+            <div class="voice-top">
+              <h3>Voice Layer</h3>
+              <label class="toggle">
+                <input id="speak-replies" type="checkbox" checked />
+                <span>Leer respuesta</span>
+              </label>
+            </div>
+
+            <p class="voice-copy">
+              Usa el micrófono del navegador. El browser convierte voz a texto y el backend procesa el turno
+              sobre el endpoint de voz mock.
+            </p>
+
+            <div class="button-row">
+              <button id="start-voice" class="accent">Hablar</button>
+              <button id="stop-voice" class="secondary" disabled>Detener</button>
+            </div>
+
+            <label class="field">
+              <span>Última transcripción</span>
+              <textarea id="voice-transcript" rows="3" placeholder="La transcripción aparecerá aquí"></textarea>
+            </label>
+          </div>
+
+          <div class="status-strip">
+            <div>
+              <span class="mini-label">Estado UI</span>
+              <strong id="ui-status">Listo</strong>
+            </div>
+            <div>
+              <span class="mini-label">Conversación</span>
+              <strong id="conversation-id">Sin iniciar</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel conversation-panel">
+          <div class="panel-title-row">
+            <h2>Conversation</h2>
+            <span class="badge neutral" id="lead-status-badge">No lead</span>
+          </div>
+
+          <div id="messages" class="messages"></div>
+        </section>
+
+        <aside class="panel insight-panel">
+          <div class="panel-title-row">
+            <h2>Lead Snapshot</h2>
+            <span class="badge dark" id="interest-badge">N/A</span>
+          </div>
+
+          <dl class="summary-grid">
+            <div>
+              <dt>Intent</dt>
+              <dd id="intent-value">-</dd>
+            </div>
+            <div>
+              <dt>Producto</dt>
+              <dd id="product-value">-</dd>
+            </div>
+            <div>
+              <dt>Monto</dt>
+              <dd id="amount-value">-</dd>
+            </div>
+            <div>
+              <dt>Ingreso</dt>
+              <dd id="income-value">-</dd>
+            </div>
+            <div>
+              <dt>Objeción</dt>
+              <dd id="objection-value">-</dd>
+            </div>
+            <div>
+              <dt>Handoff</dt>
+              <dd id="handoff-value">-</dd>
+            </div>
+          </dl>
+
+          <div class="decision-box">
+            <h3>Decision Trace</h3>
+            <pre id="decision-json">Sin actividad todavía.</pre>
+          </div>
+
+          <div class="trace-box">
+            <h3>Event Log</h3>
+            <div id="event-log" class="event-log"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
